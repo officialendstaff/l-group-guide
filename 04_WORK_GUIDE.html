@@ -4,7 +4,7 @@
 <head>
 <style id="lg-auth-precheck-style">html.lg-auth-ready #lgLockV2{display:none!important}</style>
 <script id="lg-auth-precheck">
-(function(){var A='lg-auth-v2',L='lg-auth-v2-last',T=60*60*1000;try{var last=Number(sessionStorage.getItem(L)||0);var ok=sessionStorage.getItem(A)==='1'&&last>0&&(Date.now()-last)<T;if(ok){document.documentElement.classList.add('lg-auth-ready');}else{sessionStorage.removeItem(A);sessionStorage.removeItem(L);document.documentElement.classList.add('lg-auth-needed');}}catch(e){document.documentElement.classList.add('lg-auth-needed');}})();
+(function(){var A='lg-auth-v3',L='lg-auth-v3-last',T=60*60*1000;try{var last=Number(sessionStorage.getItem(L)||0);var ok=sessionStorage.getItem(A)==='1'&&last>0&&(Date.now()-last)<T;if(ok){document.documentElement.classList.add('lg-auth-ready');}else{sessionStorage.removeItem(A);sessionStorage.removeItem(L);document.documentElement.classList.add('lg-auth-needed');}}catch(e){document.documentElement.classList.add('lg-auth-needed');}})();
 </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
@@ -522,7 +522,7 @@ body.lg-lock-v2-open{overflow:hidden!important}
 <div class="lg-bottom-wrap"><nav aria-label="Page navigation" class="lg-bottom-nav"><a class="lg-nav-link" data-page="rules" href="01_RULES.html">RULES</a><a class="lg-nav-link" data-page="before" href="02_BEFORE_JOIN_REVISED_V4.html">BEFORE JOIN</a><a class="lg-nav-link" data-page="first" href="03_FIRST_DAY.html">FIRST DAY</a><a class="lg-nav-link active" data-page="work" href="04_WORK_GUIDE.html">WORK GUIDE</a><a class="lg-nav-link" data-page="qa" href="q-and-a.html">Q&amp;A</a><a class="lg-nav-link" data-page="manual" href="manual.html">MANUAL</a></nav></div>
 <script id="lg-lock-v2-script">
 (function(){
-var AUTH_KEY='lg-auth-v2',IDLE_KEY='lg-auth-v2-last',IDLE_MS=60*60*1000;
+var AUTH_KEY='lg-auth-v3',IDLE_KEY='lg-auth-v3-last',IDLE_MS=60*60*1000;
 var lock=document.getElementById('lgLockV2');if(!lock)return;var expiryTimer=null,lastWrite=0;
 function lastActivity(){return Number(sessionStorage.getItem(IDLE_KEY)||0)}
 function authenticated(){return sessionStorage.getItem(AUTH_KEY)==='1'}
@@ -542,7 +542,7 @@ clearAuth();document.documentElement.classList.remove('lg-auth-ready');document.
 var pin='',dots=[].slice.call(lock.querySelectorAll('.lg-pin-dot')),err=document.getElementById('lgLockV2Error');
 function paint(){dots.forEach(function(d,i){d.classList.toggle('on',i<pin.length)})}
 function resetError(msg){if(err)err.textContent=msg||''}
-function validate(){if(pin.length!==4)return;if(pin==='2525'){resetError('');openSite()}else{resetError('暗証番号が違います。');pin='';paint()}}
+function validate(){if(pin.length!==4)return;if(pin==='1982'){resetError('');openSite()}else{resetError('暗証番号が違います。');pin='';paint()}}
 lock.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;resetError('');if(b.dataset.clear){pin='';paint();return}if(b.dataset.back){pin=pin.slice(0,-1);paint();return}if(b.dataset.n&&pin.length<4){pin+=b.dataset.n;paint();validate()}});
 })();
 </script>
